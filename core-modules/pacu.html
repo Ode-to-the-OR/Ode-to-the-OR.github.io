@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PACU & Postoperative Recovery — Ode to the OR</title>
+<meta name="description" content="A comprehensive guide to PACU and postoperative recovery — handover, monitoring, complications, discharge criteria, and special populations. By Dr. Rushika Ode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night:   #f5f0e8;
+  --deep:    #ede7da;
+  --surface: #e8e1d4;
+  --card:    #e2dace;
+  --border:  #d0c8b8;
+  --faint:   #a89880;
+  --muted:   #7a6455;
+  --text:    #2e2018;
+  --sage:    #8b3a2a;
+  --gold:    #9a6c1a;
+  --amber:   #b8831a;
+  --rust:    #7a2020;
+  --maroon:  #5a1515;
+  --indigo:  #3a3a6a;
+  /* PACU ACCENT — Deep Teal */
+  --pacu:      #2F4F4F;
+  --pacu-soft: #3d6b6b;
+  --pacu-deep: #1e3535;
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+#cur { width:7px;height:7px;background:var(--pacu);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s; }
+#ring { width:30px;height:30px;border:1px solid var(--pacu-soft);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:transform .12s,opacity .12s; }
+@media(hover:none),(pointer:coarse){*{cursor:auto!important;}#cur,#ring{display:none!important;}}
+
+/* ─── GRAIN OVERLAY ─── */
+body::after {
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:8000;opacity:.18;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+
+/* ─── NAV ─── */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  height:58px;padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(245,240,232,.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--rust);text-decoration:none;letter-spacing:.02em; }
+.nav-logo em { font-style:italic;color:var(--gold); }
+.nav-links { display:flex;gap:1.6rem;list-style:none;align-items:center; }
+.nav-links a { text-decoration:none;font-size:.62rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);transition:color .2s; }
+.nav-links a:hover,.nav-links a.current { color:var(--rust); }
+@media(max-width:700px){.nav-links{display:none;}}
+
+/* ─── BACK LINK ─── */
+.back-row { position:fixed;top:58px;left:0;right:0;z-index:590;padding:.6rem 5vw;background:rgba(245,240,232,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border); }
+.back-link-top { font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pacu);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:gap .2s,color .2s; }
+.back-link-top:hover { gap:.85rem;color:var(--pacu-deep); }
+
+/* ─── PAGE HERO ─── */
+.page-hero {
+  padding: 130px 5vw 5rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(47,79,79,.03) 0%, transparent 100%);
+}
+.hgrid {
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(47,79,79,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(47,79,79,.035) 1px,transparent 1px);
+  background-size:58px 58px;
+  pointer-events:none;
+}
+.hglow { position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(47,79,79,.06) 0%,transparent 68%);top:-250px;right:-150px;pointer-events:none; }
+.hglow2 { position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,107,.05) 0%,transparent 70%);bottom:-150px;left:-100px;pointer-events:none; }
+.hero-eyebrow { font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pacu);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem; }
+.hero-eyebrow::before { content:'';width:30px;height:1px;background:var(--pacu); }
+.page-hero h1 { font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5.5vw,5rem);font-weight:300;line-height:.95;letter-spacing:-.02em;margin-bottom:1.5rem; }
+.page-hero h1 em { font-style:italic;color:var(--pacu);font-weight:600; }
+.hero-sub { font-size:.92rem;color:var(--muted);line-height:1.9;max-width:640px;font-weight:300; }
+.hero-sub strong { color:var(--pacu);font-weight:500; }
+.hero-meta { display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap; }
+.meta-item { font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint); }
+.meta-item span { color:var(--pacu-soft);font-weight:600; }
+
+/* ─── MODULE NAV ─── */
+.module-nav {
+  position:sticky;top:96px;z-index:500;
+  background:rgba(237,231,218,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 5vw;
+  display:flex;gap:0;overflow-x:auto;
+}
+.module-nav button {
+  background:none;border:none;border-bottom:2px solid transparent;
+  font-family:'Instrument Sans',sans-serif;font-size:.6rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  padding:.95rem 1.1rem;cursor:pointer;white-space:nowrap;
+  transition:color .2s,border-color .2s;
+}
+.module-nav button:hover { color:var(--text); }
+.module-nav button.active { color:var(--pacu);border-bottom-color:var(--pacu); }
+.progress-strip { height:2px;background:var(--border); }
+.progress-fill { height:100%;background:linear-gradient(90deg,var(--pacu),var(--pacu-soft));transition:width .4s; }
+
+/* ─── MAIN LAYOUT ─── */
+.page-body { max-width:1000px;margin:0 auto;padding:4rem 5vw 6rem; }
+.module { display:none; }
+.module.active { display:block; }
+
+/* ─── MODULE HEADER ─── */
+.mod-head { margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--border); }
+.mod-num { font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pacu);margin-bottom:.6rem; }
+.mod-title { font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.15;color:var(--text); }
+.mod-title em { font-style:italic;color:var(--pacu); }
+.mod-intro { margin-top:.75rem;font-size:.88rem;color:var(--muted);line-height:1.85;font-weight:300;max-width:660px;font-style:italic; }
+
+/* ─── SECTION HEADS ─── */
+.sec-label { display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1rem; }
+.sec-label span { font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pacu); }
+.sec-label::after { content:'';height:1px;background:var(--border);flex:1; }
+
+h2.subhead {
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;
+  color:var(--text);margin:2rem 0 .8rem;
+  padding-left:.9rem;border-left:2px solid var(--pacu);
+}
+h3.subsubhead {
+  font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--pacu-soft);margin:1.4rem 0 .5rem;
+}
+p { font-size:.88rem;line-height:1.9;color:var(--muted);margin-bottom:.75rem;font-weight:300; }
+p strong { color:var(--text);font-weight:500; }
+
+/* ─── NORMAL VALUES BOX ─── */
+.val-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.5px;background:var(--border);margin:1.2rem 0; }
+.val-item { background:var(--deep);padding:1rem 1.1rem; }
+.val-label { font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:.3rem; }
+.val-num { font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--pacu);line-height:1; }
+.val-unit { font-size:.6rem;color:var(--faint);display:block;margin-top:.15rem; }
+
+/* ─── TABLES ─── */
+.data-table { width:100%;border-collapse:collapse;margin:1rem 0;font-size:.82rem; }
+.data-table th { background:var(--surface);color:var(--pacu);font-family:'Instrument Sans',sans-serif;font-size:.56rem;text-transform:uppercase;letter-spacing:.12em;padding:.65rem .9rem;text-align:left;border-bottom:2px solid var(--border);font-weight:600; }
+.data-table td { padding:.65rem .9rem;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.6; }
+.data-table td strong { color:var(--text); }
+.data-table tr:hover td { background:rgba(47,79,79,.02); }
+.td-hi { color:var(--pacu)!important;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700; }
+.td-good { color:#4a7c59!important;font-weight:500; }
+.td-bad { color:var(--rust)!important;font-weight:500; }
+.td-mid { color:var(--amber)!important;font-weight:500; }
+
+/* ─── CALLOUTS ─── */
+.callout { padding:1rem 1.25rem;margin:1rem 0;border-left:3px solid;font-size:.84rem;line-height:1.85; }
+.callout strong { display:block;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.3rem; }
+.co-warn { background:rgba(184,131,26,.06);border-color:var(--amber);color:var(--muted); }
+.co-warn strong { color:var(--amber); }
+.co-key { background:rgba(47,79,79,.04);border-color:var(--pacu);color:var(--muted); }
+.co-key strong { color:var(--pacu); }
+.co-pearl { background:rgba(74,124,89,.05);border-color:#4a7c59;color:var(--muted); }
+.co-pearl strong { color:#4a7c59; }
+.co-fact { background:rgba(61,107,107,.05);border-color:var(--pacu-soft);color:var(--muted); }
+.co-fact strong { color:var(--pacu-soft); }
+.co-danger { background:rgba(122,32,32,.06);border-color:var(--rust);color:var(--muted); }
+.co-danger strong { color:var(--rust); }
+
+/* ─── FORMULA BOXES ─── */
+.formula-box { background:var(--text);color:var(--night);padding:1.1rem 1.4rem;margin:.75rem 0;font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:400;line-height:1.7; }
+.formula-box .flabel { font-family:'Instrument Sans',sans-serif;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:.4rem;display:block; }
+.formula-box .fexpl { font-family:'Instrument Sans',sans-serif;font-size:.72rem;color:var(--faint);margin-top:.4rem;font-style:normal; }
+
+/* ─── MNEMONIC ─── */
+.mnemonic-box { background:var(--surface);border:1px solid var(--border);padding:1.4rem;margin:1rem 0; }
+.mnemonic-word { font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--pacu);letter-spacing:.08em;margin-bottom:.8rem; }
+.mnem-row { display:flex;gap:.75rem;margin-bottom:.3rem;font-size:.84rem;line-height:1.5; }
+.mnem-l { font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--pacu);width:22px;flex-shrink:0;font-size:1.1rem; }
+
+/* ─── TAGS ─── */
+.tag-row { display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0; }
+.tag { font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;padding:.24rem .65rem;border:1px solid; }
+.t-pacu { border-color:var(--pacu);color:var(--pacu); }
+.t-r { border-color:var(--rust);color:var(--rust); }
+.t-g { border-color:var(--amber);color:var(--amber); }
+.t-soft { border-color:var(--pacu-soft);color:var(--pacu-soft); }
+
+/* ─── ACCORDION ─── */
+.accordion { border:1px solid var(--border);margin-bottom:.6rem; }
+.acc-btn { width:100%;background:var(--deep);border:none;padding:.9rem 1.2rem;text-align:left;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--text);transition:background .2s; }
+.acc-btn:hover { background:var(--surface); }
+.acc-btn .arr { font-size:.7rem;color:var(--pacu);transition:transform .2s; }
+.acc-btn.open .arr { transform:rotate(180deg); }
+.acc-body { display:none;padding:1.2rem;background:var(--night);border-top:1px solid var(--border);font-size:.84rem;line-height:1.85;color:var(--muted); }
+.acc-body.open { display:block; }
+
+/* ─── COMPARE GRID ─── */
+.compare-grid { display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--border);margin:1rem 0; }
+.cg-card { background:var(--deep);padding:1.3rem; }
+.cg-card h4 { font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.7rem; }
+.cg-card ul { padding-left:1.1rem;font-size:.82rem;color:var(--muted);line-height:1.85; }
+.cg-card li { margin-bottom:.25rem; }
+@media(max-width:600px){ .compare-grid { grid-template-columns:1fr; } }
+
+/* ─── LISTS ─── */
+ul.clist { padding-left:1.3rem;margin:.5rem 0 1rem; }
+ul.clist li { font-size:.85rem;line-height:1.85;color:var(--muted);margin-bottom:.3rem; }
+ul.clist li::marker { color:var(--pacu); }
+ul.clist li strong { color:var(--text);font-weight:500; }
+
+/* ─── DIAGRAM BOXES ─── */
+.diagram-box { background:var(--card);border:1px solid var(--border);padding:1.25rem;margin:1rem 0;display:flex;justify-content:center;overflow-x:auto; }
+
+/* ─── FLOW ROW ─── */
+.flow-row { display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.75rem 0; }
+.flow-box { background:var(--deep);border:1px solid var(--border);padding:.4rem .85rem;font-size:.76rem;color:var(--text);text-align:center; }
+.flow-arr { color:var(--pacu);font-size:.9rem;font-weight:700; }
+
+/* ─── QUIZ ─── */
+.quiz-wrap { margin-top:3rem;border-top:1px solid var(--border);padding-top:3rem; }
+.quiz-head { font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pacu);margin-bottom:2rem; }
+.quiz-q { background:var(--deep);border:1px solid var(--border);padding:1.4rem 1.5rem;margin-bottom:1rem; }
+.quiz-q .qt { font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:600;line-height:1.45;color:var(--text);margin-bottom:1rem; }
+.quiz-opts button { display:block;width:100%;text-align:left;background:var(--night);border:1px solid var(--border);color:var(--muted);font-family:'Instrument Sans',sans-serif;font-size:.8rem;padding:.6rem .9rem;margin-bottom:.35rem;cursor:pointer;transition:all .15s; }
+.quiz-opts button:hover { border-color:var(--pacu);color:var(--text); }
+.quiz-opts button.correct { background:rgba(74,124,89,.08);border-color:#4a7c59;color:#3a5e44;font-weight:500; }
+.quiz-opts button.wrong { background:rgba(122,32,32,.07);border-color:var(--rust);color:var(--rust); }
+.quiz-opts button:disabled { cursor:default; }
+.quiz-exp { display:none;margin-top:.75rem;padding:.85rem 1rem;background:var(--surface);border-left:3px solid var(--pacu-soft);font-size:.8rem;line-height:1.8;color:var(--muted); }
+.score-box { font-family:'Cormorant Garamond',serif;font-size:1.8rem;text-align:center;color:var(--pacu);margin-top:2rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border); }
+
+/* ─── DIVIDER ─── */
+hr.div { border:none;border-top:1px solid var(--border);margin:2rem 0; }
+
+/* ─── FOOTER ─── */
+footer { padding:2.5rem 5vw;border-top:1px solid var(--border);display:flex;justify-content:center;align-items:center; }
+.f-logo { font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--rust); }
+.f-logo em { font-style:italic;color:var(--gold); }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){ .data-table{font-size:.76rem;} }
+@media(max-width:600px){ .data-table{display:block;overflow-x:auto;} .module-nav{top:96px;} }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">Ode <em>to the OR</em></a>
+  <ul class="nav-links">
+    <li><a href="../cases.html">Cases</a></li>
+    <li><a href="../index.html#diaries">OR Diaries</a></li>
+    <li><a href="../index.html#letters">Letters</a></li>
+    <li><a href="../index.html#explore" class="current">Explore</a></li>
+    <li><a href="../index.html#community">Community</a></li>
+    <li><a href="../index.html#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- BACK LINK -->
+<div class="back-row">
+  <a href="../core-modules.html" class="back-link-top" target="_self">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    Core Modules
+  </a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hgrid"></div>
+  <div class="hglow"></div>
+  <div class="hglow2"></div>
+  <div class="hero-eyebrow">Recovery · Monitoring · Complications · Discharge · Critical Care</div>
+  <h1>PACU &<br><em>Postoperative Recovery</em></h1>
+  <p class="hero-sub">
+    The most critical phase of anaesthesia care — where the anaesthetised patient becomes a recovering patient. Handover, monitoring, complications, and the science of safe discharge. <strong>Nine modules. Evidence-based, 2025–26.</strong>
+  </p>
+  <div class="hero-meta">
+    <div class="meta-item">Modules <span>09</span></div>
+    <div class="meta-item">Arc <span>Handover → Monitoring → Complications → Discharge → Special Populations</span></div>
+    <div class="meta-item">Updated <span>2025–26</span></div>
+  </div>
+</section>
+
+<!-- MODULE NAV -->
+<div class="module-nav" id="modNav">
+  <button class="active" onclick="showMod(0)">01 · PACU Overview</button>
+  <button onclick="showMod(1)">02 · Handover & Assessment</button>
+  <button onclick="showMod(2)">03 · Monitoring & Equipment</button>
+  <button onclick="showMod(3)">04 · Respiratory Complications</button>
+  <button onclick="showMod(4)">05 · PONV</button>
+  <button onclick="showMod(5)">06 · Pain & Haemodynamics</button>
+  <button onclick="showMod(6)">07 · Neuromuscular & Delirium</button>
+  <button onclick="showMod(7)">08 · Discharge & Special Populations</button>
+  <button onclick="showMod(8)">Assessment</button>
+</div>
+<div class="progress-strip"><div class="progress-fill" id="progFill" style="width:11.1%"></div></div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- ═══════════════════════════════ MODULE 01: PACU OVERVIEW -->
+  <div class="module active" id="mod0">
+    <div class="mod-head">
+      <div class="mod-num">Module 01 of 09 · Core</div>
+      <div class="mod-title">PACU <em>Overview & Phase Framework</em></div>
+      <div class="mod-intro">The PACU is not a waiting room. It is a high-acuity, monitored environment where the most dangerous transitions in perioperative care occur.</div>
+    </div>
+
+    <div class="callout co-key">
+      <strong>Core Concept</strong>
+      The PACU is a controlled environment for patients transitioning from "anaesthetised state" to "baseline physiological state." Core functions: continuous monitoring and support, early identification and intervention of complications, symptom control (pain, PONV), and objective criteria-based discharge decisions.
+    </div>
+
+    <h2 class="subhead">Phase I vs Phase II PACU</h2>
+    <table class="data-table">
+      <tr><th>Feature</th><th>Phase I PACU</th><th>Phase II PACU</th></tr>
+      <tr><td><strong>Purpose</strong></td><td>Immediate recovery from anaesthesia</td><td>Fast-track / day surgery recovery</td></tr>
+      <tr><td><strong>Who</strong></td><td>General anaesthesia, neuraxial, regional blocks</td><td>Ambulatory surgery, selected inpatients</td></tr>
+      <tr><td><strong>Monitoring</strong></td><td>Continuous; high nurse-to-patient ratio</td><td>Intermittent; lower acuity</td></tr>
+      <tr><td><strong>Goals</strong></td><td>Recovery of protective reflexes, motor function, haemodynamic stability</td><td>Discharge criteria met; coordinated, ambulating, home-ready</td></tr>
+      <tr><td><strong>Discharge tool</strong></td><td>Modified Aldrete Score ≥9</td><td>White Fast-Track Score ≥12 or PADSS</td></tr>
+    </table>
+
+    <h2 class="subhead">Key Safety Principles</h2>
+    <ul class="clist">
+      <li><strong>Haemodynamics:</strong> Heart rate and blood pressure within ±20% of baseline</li>
+      <li><strong>Respiratory:</strong> Respiratory rate and SpO₂ should approximate baseline levels</li>
+      <li><strong>Airway:</strong> Patent airway maintained independently; protective reflexes recovered</li>
+      <li><strong>Neurological:</strong> Return to baseline alertness and orientation</li>
+      <li><strong>Pain:</strong> Controlled to a tolerable level</li>
+      <li><strong>PONV:</strong> Minimal or controlled</li>
+      <li><strong>Surgical site:</strong> No significant bleeding</li>
+    </ul>
+
+    <div class="callout co-pearl">
+      <strong>✦ The PACU Is a Diagnostic Unit</strong>
+      The most common PACU complications are <strong>hypoxia, hypotension, nausea/vomiting, and agitation</strong> [citation:1]. Hypothermia in the PACU can prolong anaesthetic effects and cause shivering [citation:1]. Every patient must be assessed for these before discharge is considered.
+    </div>
+
+    <h2 class="subhead">Why the PACU Matters</h2>
+    <p>The immediate postoperative period is when residual anaesthetic effects, surgical stress, and patient comorbidities converge. Respiratory depression, airway obstruction, haemodynamic instability, and uncontrolled pain are all most likely in the first 30–60 minutes after arrival. The PACU is designed to detect and intervene in these events before they become catastrophic.</p>
+
+    <div class="callout co-warn">
+      <strong>⚠ The Transfer Is Part of the Risk</strong>
+      Common adverse events during transfer from OR to PACU include traumatic injury, pulmonary aspiration, hypoxia, hypothermia, and disconnections of airway, lines, and drains. The patient should be accompanied by a qualified anaesthesiologist or appropriately trained provider, with supplemental oxygen and monitoring en route.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ MODULE 02: HANDOVER & ASSESSMENT -->
+  <div class="module" id="mod1">
+    <div class="mod-head">
+      <div class="mod-num">Module 02 of 09 · Core</div>
+      <div class="mod-title">Handover & <em>Initial Assessment</em></div>
+      <div class="mod-intro">Structured handover is the first line of defence against information loss. The receiving team must understand not just what happened — but what could go wrong next.</div>
+    </div>
+
+    <h2 class="subhead">Structured Handover</h2>
+    <p>The ASA Standards mandate that a knowledgeable anaesthesia care team member accompany the patient during transport, provide a verbal report upon arrival, and remain until the receiving nurse accepts responsibility.</p>
+
+    <h3 class="subsubhead">The PATH Checklist</h3>
+    <div class="mnemonic-box">
+      <div class="mnemonic-word">PATH</div>
+      <div class="mnem-row"><span class="mnem-l">P</span><span style="font-size:.85rem;color:var(--muted)"><strong style="color:var(--text)">P</strong>atient — identification, allergy status, relevant history, ASA score</span></div>
+      <div class="mnem-row"><span class="mnem-l">A</span><span style="font-size:.85rem;color:var(--muted)"><strong style="color:var(--text)">A</strong>naesthesia — type, agents, airway management, vascular access</span></div>
+      <div class="mnem-row"><span class="mnem-l">T</span><span style="font-size:.85rem;color:var(--muted)"><strong style="color:var(--text)">T</strong>ubes & lines — drains, catheters, IV access, monitoring</span></div>
+      <div class="mnem-row"><span class="mnem-l">H</span><span style="font-size:.85rem;color:var(--muted)"><strong style="color:var(--text)">H</strong>emodynamics & fluids — balance, blood loss, intraoperative events</span></div>
+    </div>
+
+    <h2 class="subhead">Initial Assessment Checklist</h2>
+    <table class="data-table">
+      <tr><th>Domain</th><th>What to Assess</th><th>Red Flags</th></tr>
+      <tr><td><strong>Airway</strong></td><td>Patency, swallowing/cough reflexes, tongue position</td><td>Stridor, obstruction, inability to swallow</td></tr>
+      <tr><td><strong>Breathing</strong></td><td>Respiratory rate, SpO₂, depth, pattern</td><td>RR <8 or >25, SpO₂ <92%, shallow breathing</td></tr>
+      <tr><td><strong>Circulation</strong></td><td>HR, BP, CRT, urine output, drains</td><td>BP outside ±20% baseline, HR >120 or <50</td></tr>
+      <tr><td><strong>Disability</strong></td><td>Consciousness level, orientation, agitation</td><td>Unresponsive, combative, delayed emergence</td></tr>
+      <tr><td><strong>Exposure</strong></td><td>Wounds, dressings, drains, skin colour</td><td>Bleeding, haematoma, mottling</td></tr>
+    </table>
+
+    <div class="callout co-key">
+      <strong>Loop Closure</strong>
+      The receiving staff should complete the loop by reciting their understanding of the information. This simple step catches errors before they propagate.
+    </div>
+
+    <h2 class="subhead">High-Risk Handover Flags</h2>
+    <ul class="clist">
+      <li><strong>Difficult airway</strong> — known or unexpected; plan for re-intubation</li>
+      <li><strong>Residual neuromuscular blockade</strong> — TOF ratio <0.9; risk of respiratory compromise</li>
+      <li><strong>Opioid sensitivity</strong> — OSA, elderly, chronic opioid use</li>
+      <li><strong>Large blood loss / fluid shifts</strong> — ongoing resuscitation needs</li>
+      <li><strong>PONV history</strong> — previous severe PONV, motion sickness</li>
+      <li><strong>Uncontrolled pain</strong> — regional block failure, inadequate analgesia</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ MODULE 03: MONITORING & EQUIPMENT -->
+  <div class="module" id="mod2">
+    <div class="mod-head">
+      <div class="mod-num">Module 03 of 09 · Core</div>
+      <div class="mod-title">Monitoring <em>Standards & Equipment</em></div>
+      <div class="mod-intro">The ASA Standards require continual evaluation — not just numbers on a screen, but a systematic assessment of oxygenation, ventilation, circulation, consciousness, and temperature.</div>
+    </div>
+
+    <h2 class="subhead">Mandatory Monitoring</h2>
+    <p>The ASA Standards require continual evaluation with particular attention to <strong>oxygenation, ventilation, circulation, level of consciousness, and temperature</strong>. Pulse oximetry is mandated during the initial phase of recovery from all anaesthetics. Capnography should be used when an endotracheal tube or supraglottic device is in situ to allow early detection of airway complications.</p>
+
+    <div class="val-grid">
+      <div class="val-item"><div class="val-label">SpO₂ target</div><div class="val-num">>92%</div><span class="val-unit">or at preop baseline</span></div>
+      <div class="val-item"><div class="val-label">BP target</div><div class="val-num">±20%</div><span class="val-unit">of baseline</span></div>
+      <div class="val-item"><div class="val-label">RR target</div><div class="val-num">12–20</div><span class="val-unit">breaths/min</span></div>
+      <div class="val-item"><div class="val-label">Temp target</div><div class="val-num">≥36.0</div><span class="val-unit">°C</span></div>
+    </div>
+
+    <h2 class="subhead">PACU Essential Equipment</h2>
+    <table class="data-table">
+      <tr><th>Standard Equipment</th><th>Emergency Equipment</th></tr>
+      <tr><td>Multi-channel monitor (SpO₂, ECG, NIBP, temperature)</td><td>Oropharyngeal/nasopharyngeal airways</td></tr>
+      <tr><td>Oxygen source interfaces</td><td>Oxygen nasal cannula/simple mask/non-rebreather</td></tr>
+      <tr><td>Suction apparatus</td><td>Bag-mask ventilation device</td></tr>
+      <tr><td>Emergency drug cart</td><td>Complete endotracheal intubation set</td></tr>
+      <tr><td>Defibrillator</td><td>Cricothyrotomy/tracheostomy kit</td></tr>
+    </table>
+
+    <div class="callout co-pearl">
+      <strong>✦ The First 10 Minutes</strong>
+      Desaturation events (SpO₂ ≤90%) within the first 10 minutes post-extubation correlate with the need for higher-intensity postoperative care. Early detection and intervention in this window can change the trajectory of recovery.
+    </div>
+
+    <h2 class="subhead">Advanced Monitoring in the PACU</h2>
+    <ul class="clist">
+      <li><strong>Continuous capnography</strong> — for patients with artificial airways; early detection of hypoventilation and airway obstruction</li>
+      <li><strong>Quantitative neuromuscular monitoring</strong> — TOF ratio ≥0.9 before extubation; see Module 07</li>
+      <li><strong>Integrated Pulmonary Index (IPI)</strong> — combines SpO₂, ETCO₂, RR, pulse; identifies patients at risk of opioid-induced respiratory depression</li>
+      <li><strong>Air-Test</strong> — SpO₂ in ambient air pre-op and 3h post-PACU admission; stratifies respiratory complication risk</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ MODULE 04: RESPIRATORY COMPLICATIONS -->
+  <div class="module" id="mod3">
+    <div class="mod-head">
+      <div class="mod-num">Module 04 of 09 · Applied</div>
+      <div class="mod-title">Respiratory <em>Complications</em></div>
+      <div class="mod-intro">Hypoxia is the most common PACU complication. Atelectasis, hypoventilation, airway obstruction, and residual paralysis are the primary mechanisms.</div>
+    </div>
+
+    <h2 class="subhead">Atelectasis — The Dominant Problem</h2>
+    <p>Postoperative pulmonary complications, particularly atelectasis, are common after major abdominal surgery and increase morbidity. The emergence period accounts for a major proportion of newly formed postoperative atelectasis [citation:4].</p>
+
+    <div class="callout co-key">
+      <strong>New Evidence — PSV During Emergence</strong>
+      A 2026 RCT found that pressure support ventilation (PSV) during emergence and extubation reduced the incidence of atelectasis 30 minutes after PACU arrival compared with spontaneous ventilation (24.2% vs 61.5%, p<0.001) in patients undergoing major abdominal surgery [citation:4]. PSV assists recovery by delivering a fixed level of inspiratory pressure with each breath, maintaining lung expansion during the transition to spontaneous breathing.
+    </div>
+
+    <h2 class="subhead">High-Flow Nasal Cannula in the PACU</h2>
+    <p>A 2026 RCT in patients undergoing oesophageal cancer surgery found that HFNC in the PACU reduced post-extubation atelectasis, with lower hypoxic events (12.0% vs 28.0%) and fewer 7-day pulmonary complications (10.0% vs 36.0%) [citation:12]. HFNC generates positive end-expiratory pressure within the airway and maintains alveolar recruitment after extubation.</p>
+
+    <table class="data-table">
+      <tr><th>Intervention</th><th>Mechanism</th><th>Evidence</th></tr>
+      <tr><td><strong>PSV during emergence</strong></td><td>Maintains lung expansion during transition to spontaneous breathing</td><td>Strong — reduces atelectasis [citation:4]</td></tr>
+      <tr><td><strong>HFNC in PACU</strong></td><td>Flow-dependent PEEP; maintains alveolar recruitment</td><td>Strong — reduces atelectasis and hypoxic events [citation:12]</td></tr>
+      <tr><td><strong>CPAP/NIV</strong></td><td>Recruits collapsed alveoli</td><td>Moderate — for established atelectasis</td></tr>
+      <tr><td><strong>Incentive spirometry</strong></td><td>Encourages deep breathing</td><td>Weak — adjunct only</td></tr>
+    </table>
+
+    <h2 class="subhead">Hypoventilation</h2>
+    <ul class="clist">
+      <li><strong>Causes:</strong> residual opioids, residual neuromuscular blockade, obesity, OSA, sedatives</li>
+      <li><strong>Recognition:</strong> RR <8, shallow breathing, rising PaCO₂, falling SpO₂</li>
+      <li><strong>Management:</strong> stimulation, naloxone (titrated), reversal of neuromuscular blockade, CPAP/NIV</li>
+      <li><strong>Prevention:</strong> opioid-sparing analgesia, regional techniques, monitoring with capnography</li>
+    </ul>
+
+    <h2 class="subhead">Airway Obstruction</h2>
+    <ul class="clist">
+      <li><strong>Upper airway:</strong> tongue fall, laryngospasm, secretions, blood, vomit</li>
+      <li><strong>Lower airway:</strong> bronchospasm, secretions, aspiration</li>
+      <li><strong>Management:</strong> jaw thrust, suction, airway adjuncts, CPAP, re-intubation if severe</li>
+      <li><strong>Postoperative cervical haematoma:</strong> a life-threatening cause of airway obstruction, particularly after head and neck surgery; clinical signs often lag behind structural compromise</li>
+    </ul>
+
+    <div class="callout co-warn">
+      <strong>⚠ Diffusion Hypoxia</strong>
+      After N₂O cessation, N₂O washes out of blood into alveoli, diluting alveolar O₂. Give 100% O₂ for 5–10 minutes after N₂O discontinuation to prevent diffusion hypoxia.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ MODULE 05: PONV -->
+  <div class="module" id="mod4">
+    <div class="mod-head">
+      <div class="mod-num">Module 05 of 09 · Applied</div>
+      <div class="mod-title">Postoperative <em>Nausea & Vomiting</em></div>
+      <div class="mod-intro">PONV affects 25–30% of surgical patients, up to 80% in high-risk groups. Risk-stratified prophylaxis and rescue with a different drug class are the keys.</div>
+    </div>
+
+    <h2 class="subhead">Risk Assessment — Apfel Score</h2>
+    <table class="data-table">
+      <tr><th>Risk Factor</th><th>Points</th></tr>
+      <tr><td>Female sex</td><td>1</td></tr>
+      <tr><td>Non-smoking status</td><td>1</td></tr>
+      <tr><td>History of PONV or motion sickness</td><td>1</td></tr>
+      <tr><td>Anticipated postoperative opioid use</td><td>1</td></tr>
+    </table>
+    <p>Probability increases stepwise: 0–1 = low (~10–20%), 2 = moderate (~40%), 3–4 = high (~60–80%).</p>
+
+    <h2 class="subhead">Risk-Stratified Prophylaxis (2025 Guidelines)</h2>
+    <table class="data-table">
+      <tr><th>Risk Level</th><th>Prophylaxis Strategy</th><th>Evidence</th></tr>
+      <tr><td><strong>Low (Apfel 0–1)</strong></td><td>Single-agent or baseline modification</td><td>—</td></tr>
+      <tr><td><strong>Moderate (Apfel 2)</strong></td><td>Dexamethasone + 5-HT₃ antagonist</td><td>Grade 1B [citation:2]</td></tr>
+      <tr><td><strong>High (Apfel 3–4)</strong></td><td>Triple therapy: dexamethasone + 5-HT₃ + NK₁ antagonist or scopolamine</td><td>GPS [citation:2]</td></tr>
+    </table>
+
+    <h3 class="subsubhead">Key 2025 Guideline Recommendations</h3>
+    <ul class="clist">
+      <li><strong>5-HT₃ antagonists:</strong> recommended to reduce PONV incidence (Grade 1B) [citation:2]</li>
+      <li><strong>Dexamethasone:</strong> recommended in adults without contraindications (Grade 1B); in children ≥3 years, single perioperative dose recommended (Grade 1A) [citation:2]</li>
+      <li><strong>NK₁ antagonists (fosaprepitant/aprepitant):</strong> suggested for adults (Grade 2B) [citation:2]</li>
+      <li><strong>Amisulpride 5 mg:</strong> recommended for moderate-to-high risk adults (Grade 1B) [citation:2]</li>
+      <li><strong>Droperidol 0.625 mg:</strong> suggested for at-risk adults (Grade 2B) [citation:2]</li>
+      <li><strong>Glycopyrrolate 0.01 mg/kg:</strong> suggested for at-risk patients (Grade 2B) [citation:2]</li>
+      <li><strong>Acupoint stimulation (PC6):</strong> good-practice recommendation; excellent safety profile [citation:10]</li>
+    </ul>
+
+    <div class="callout co-key">
+      <strong>Rescue Therapy Principle</strong>
+      If PONV occurs within 6 hours after surgery, treat with a <strong>different class</strong> than the prophylactic agent used. Do not repeat the same drug class.
+    </div>
+
+    <h2 class="subhead">Non-Pharmacological Measures</h2>
+    <ul class="clist">
+      <li><strong>Positive suggestion</strong> and avoiding negative psychological cues (Grade 2C) [citation:2]</li>
+      <li><strong>Heads-up positioning</strong> (Grade 2C) [citation:2]</li>
+      <li><strong>Oral carbohydrate loading</strong> 2h preoperatively (Grade 2D) [citation:2]</li>
+      <li><strong>Acupoint stimulation</strong> (PC6, LI4, ST36) — modulates neurotransmitters and autonomic balance [citation:10]</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ MODULE 06: PAIN & HAEMODYNAMICS -->
+  <div class="module" id="mod5">
+    <div class="mod-head">
+      <div class="mod-num">Module 06 of 09 · Applied</div>
+      <div class="mod-title">Pain & <em>Haemodynamic Complications</em></div>
+      <div class="mod-intro">Over 35% of surgical patients experience moderate to severe pain in the immediate postoperative period. Haemodynamic instability is the third most common PACU problem.</div>
+    </div>
+
+    <h2 class="subhead">Postoperative Pain Assessment</h2>
+    <ul class="clist">
+      <li><strong>Alert, communicative patients:</strong> NRS + pain location/quality + movement-evoked pain</li>
+      <li><strong>Sedated or unable to communicate:</strong> behavioral tools — FLACC, CPOT, APA5</li>
+      <li><strong>Movement-evoked pain:</strong> more accurately predicts functional recovery than pain at rest</li>
+    </ul>
+
+    <h2 class="subhead">Multimodal Analgesia</h2>
+    <table class="data-table">
+      <tr><th>Modality</th><th>Examples</th><th>Role</th></tr>
+      <tr><td><strong>Regional blocks</strong></td><td>Fascial plane blocks, peripheral nerve blocks, epidural</td><td>Foundation; reduces opioid requirements</td></tr>
+      <tr><td><strong>Non-opioid adjuvants</strong></td><td>Paracetamol, NSAIDs, gabapentinoids</td><td>Essential; universally recommended [citation:3]</td></tr>
+      <tr><td><strong>Dexamethasone</strong></td><td>Single intraoperative dose</td><td>Enhances analgesia, reduces opioid consumption [citation:3]</td></tr>
+      <tr><td><strong>Opioid PCA</strong></td><td>Morphine, fentanyl, hydromorphone</td><td>Breakthrough pain; minimize dose</td></tr>
+      <tr><td><strong>Adjuvant techniques</strong></td><td>TENS, acupuncture</td><td>Potential benefit; more evidence needed [citation:3]</td></tr>
+    </table>
+
+    <div class="callout co-pearl">
+      <strong>✦ Paracetamol and NSAIDs</strong>
+      Routine administration of paracetamol and NSAIDs forms the foundation of multimodal analgesia and is universally recommended — simple intervention with minimal side effects [citation:3].
+    </div>
+
+    <h2 class="subhead">Haemodynamic Complications</h2>
+    <p>Haemodynamic abnormalities in the PACU include hypotension, hypertension, and arrhythmias. Although nausea/vomiting or respiratory problems occur more frequently, cardiovascular events remain the third most common postoperative problem requiring treatment.</p>
+
+    <table class="data-table">
+      <tr><th>Problem</th><th>Common Causes</th><th>Management</th></tr>
+      <tr><td><strong>Hypotension</strong></td><td>Residual anaesthetic, hypovolaemia, bleeding, cardiac depression</td><td>Fluids, vasopressors, treat cause</td></tr>
+      <tr><td><strong>Hypertension</strong></td><td>Pain, bladder distension, hypercapnia, withdrawal</td><td>Analgesia, catheterisation, treat cause</td></tr>
+      <tr><td><strong>Arrhythmias</strong></td><td>Electrolytes, hypoxia, ischaemia, drug effects</td><td>Correct cause, antiarrhythmics if needed</td></tr>
+      <tr><td><strong>Bleeding</strong></td><td>Surgical site, coagulopathy</td><td>Direct pressure, surgical review, transfusion</td></tr>
+    </table>
+
+    <div class="callout co-danger">
+      <strong>⚠ Myocardial Infarction in the PACU</strong>
+      Incidence: 4.7 per 10,000 procedures. Cardiac arrest: 6 per 10,000 procedures. Maintain a high index of suspicion in patients with chest pain, unexplained tachycardia, or new arrhythmias.
+    </div>
+
+    <h2 class="subhead">Shivering</h2>
+    <ul class="clist">
+      <li><strong>Incidence:</strong> 5–65% depending on anaesthetic technique</li>
+      <li><strong>Consequences:</strong> Increased oxygen consumption (200–500%), myocardial strain, patient distress</li>
+      <li><strong>Treatment:</strong> Active warming (forced-air), meperidine 12.5–25 mg IV (most effective), clonidine, dexmedetomidine</li>
+      <li><strong>Prevention:</strong> Maintain normothermia intraoperatively; TIVA instead of volatile</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ MODULE 07: NEUROMUSCULAR & DELIRIUM -->
+  <div class="module" id="mod6">
+    <div class="mod-head">
+      <div class="mod-num">Module 07 of 09 · Applied</div>
+      <div class="mod-title">Residual Paralysis & <em>Postoperative Delirium</em></div>
+      <div class="mod-intro">Two critical but under-recognised complications: residual neuromuscular blockade and postoperative delirium/emergence agitation.</div>
+    </div>
+
+    <h2 class="subhead">Postoperative Residual Paralysis (PORP)</h2>
+    <div class="callout co-key">
+      <strong>ASA 2025 Practice Guideline</strong>
+      Residual neuromuscular blockade is a significant yet preventable contributor to postoperative complications. The ASA recommends <strong>quantitative neuromuscular monitoring</strong> at the adductor pollicis and a <strong>TOF ratio ≥0.9 before extubating</strong> [citation:5].
+    </div>
+
+    <table class="data-table">
+      <tr><th>Evidence Summary</th><th>Finding</th></tr>
+      <tr><td>Sugammadex vs neostigmine</td><td>Sugammadex reduces incidence of PORP [citation:13]</td></tr>
+      <tr><td>Expiratory muscle strength</td><td>Sugammadex provides more complete recovery [citation:13]</td></tr>
+      <tr><td>Time to TOF ≥0.9</td><td>Faster with sugammadex [citation:13]</td></tr>
+      <tr><td>Monitoring</td><td>Quantitative (objective) superior to qualitative (subjective) [citation:13]</td></tr>
+    </table>
+
+    <div class="callout co-warn">
+      <strong>⚠ The Two Most Important Steps</strong>
+      (1) Administer a reversal agent even if spontaneous muscle recovery has been achieved. (2) Monitor the patient's TOF ratio with <strong>quantitative</strong>, not qualitative, neuromuscular monitoring [citation:13].
+    </div>
+
+    <h2 class="subhead">Postoperative Delirium (POD) & Emergence Agitation (EA)</h2>
+    <ul class="clist">
+      <li><strong>POD incidence in elderly:</strong> 10–60% [citation:7]</li>
+      <li><strong>EA:</strong> acute, non-fluctuating state of psychomotor excitement confined to the emergence period; strong predisposing factor for POD [citation:7]</li>
+      <li><strong>Correlation:</strong> Hypotension and EA were significantly correlated with POD [citation:7]</li>
+      <li><strong>Prolonged delirium</strong> throughout PACU observation is associated with postoperative complications and may determine destination [citation:9]</li>
+    </ul>
+
+    <h3 class="subsubhead">Prevention — Pharmacological</h3>
+    <table class="data-table">
+      <tr><th>Agent</th><th>Evidence</th><th>Notes</th></tr>
+      <tr><td><strong>Dexmedetomidine</strong></td><td>Reduces POD and EA [citation:7][citation:15]</td><td>Transient hypertension, bradycardia, hypotension</td></tr>
+      <tr><td><strong>Remimazolam</strong></td><td>Non-inferior to dexmedetomidine for POD/EA prevention [citation:7]</td><td>More stable haemodynamics; shorter extubation time</td></tr>
+      <tr><td><strong>Magnesium sulfate</strong></td><td>Alleviates pain and insomnia; not significant for delirium incidence [citation:15]</td><td>Adjunct</td></tr>
+      <tr><td><strong>Ketamine</strong></td><td>Inconsistent; may increase neuropsychiatric events [citation:15]</td><td>Not recommended for delirium prevention</td></tr>
+    </table>
+
+    <div class="callout co-pearl">
+      <strong>✦ The 2025 Remimazolam Trial</strong>
+      In elderly patients undergoing thoracoscopic surgery, remimazolam was non-inferior to dexmedetomidine for preventing POD and EA (POD: 20.73% vs 18.75%; EA: 10.98% vs 8.75%), with more stable haemodynamics and reduced opioid/vasopressor requirements [citation:7].
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ MODULE 08: DISCHARGE & SPECIAL POPULATIONS -->
+  <div class="module" id="mod7">
+    <div class="mod-head">
+      <div class="mod-num">Module 08 of 09 · Applied</div>
+      <div class="mod-title">Discharge Criteria & <em>Special Populations</em></div>
+      <div class="mod-intro">Criteria-based discharge is superior to time-based discharge. Special populations require additional assessment before transfer.</div>
+    </div>
+
+    <h2 class="subhead">Discharge Scoring Systems</h2>
+    <table class="data-table">
+      <tr><th>System</th><th>Domains</th><th>Threshold</th><th>Use</th></tr>
+      <tr><td><strong>Modified Aldrete Score (MAS)</strong></td><td>Activity, respiration, circulation, consciousness, SpO₂</td><td>≥9/10</td><td>Phase I discharge [citation:1]</td></tr>
+      <tr><td><strong>White Fast-Track Score (WFTS)</strong></td><td>Physiological + pain + PONV</td><td>≥12/14, no component <1</td><td>Fast-track [citation:6]</td></tr>
+      <tr><td><strong>PADSS</strong></td><td>Ambulation, nausea/vomiting, pain, bleeding</td><td>≥9/10</td><td>Home-readiness [citation:1]</td></tr>
+    </table>
+
+    <div class="callout co-key">
+      <strong>Criteria-Based vs Time-Based Discharge</strong>
+      A 2026 study found that MAS and WFTS identified discharge readiness significantly earlier than the conventional 60-minute criterion (mean time: 11.56 min with MAS, 12.54 min with WFTS; p<0.001), supporting a <strong>criteria-based approach</strong> to PACU discharge [citation:6][citation:14].
+    </div>
+
+    <h2 class="subhead">Discharge Checklist</h2>
+    <ul class="clist">
+      <li>Vital signs stable and within 20% of baseline [citation:1]</li>
+      <li>Patent airway maintained independently [citation:1]</li>
+      <li>SpO₂ >92% or at preop baseline [citation:1]</li>
+      <li>Returned to baseline alertness and orientation [citation:1]</li>
+      <li>Pain controlled to tolerable level [citation:1]</li>
+      <li>Minimal PONV [citation:1]</li>
+      <li>No significant bleeding [citation:1]</li>
+    </ul>
+
+    <h2 class="subhead">Special Populations</h2>
+
+    <h3 class="subsubhead">Obstructive Sleep Apnoea (OSA)</h3>
+    <ul class="clist">
+      <li>Require extended monitoring due to airway collapse risk, especially after opioids [citation:1]</li>
+      <li>CPAP peri-operatively; cautious opioid titration; high-dependency setting</li>
+    </ul>
+
+    <h3 class="subsubhead">Elderly</h3>
+    <ul class="clist">
+      <li>Increased risk for postoperative complications; monitor for return to cognitive baseline [citation:1]</li>
+      <li>Baseline cognitive function should be documented preoperatively [citation:1]</li>
+      <li>Higher risk of POD and EA</li>
+    </ul>
+
+    <h3 class="subsubhead">Paediatric</h3>
+    <ul class="clist">
+      <li>Adequate recovery of airway and respiratory reflexes [citation:1]</li>
+      <li>Reasonable control of pain and vomiting [citation:1]</li>
+      <li>Child easily aroused [citation:1]</li>
+      <li>Age-appropriate pain scales (FLACC, Wong-Baker)</li>
+    </ul>
+
+    <h3 class="subsubhead">Morbidly Obese</h3>
+    <ul class="clist">
+      <li>Hypertension increases odds of extended PACU stay [citation:1]</li>
+      <li>Higher risk of airway obstruction, hypoventilation, atelectasis</li>
+      <li>Sit-up positioning, CPAP, careful opioid dosing</li>
+    </ul>
+
+    <h2 class="subhead">Patient Education Before Discharge</h2>
+    <ul class="clist">
+      <li>Verbal and written discharge information is essential for avoiding problems after discharge [citation:1]</li>
+      <li>Include: warning signs, who to contact, medication instructions, activity restrictions</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ ASSESSMENT -->
+  <div class="module" id="mod8">
+    <div class="mod-head">
+      <div class="mod-num">Assessment</div>
+      <div class="mod-title">Self-<em>Assessment</em></div>
+      <div class="mod-intro">Twenty questions across all eight modules — from PACU overview to discharge criteria and special populations. Click an option to reveal the explanation.</div>
+    </div>
+    <div class="quiz-wrap">
+      <div class="quiz-head">▸ Questions — click to answer</div>
+      <div id="quizContainer"></div>
+      <div class="score-box" id="scoreBox" style="display:none"></div>
+    </div>
+  </div>
+
+</div><!-- end page-body -->
+
+<!-- DISCLAIMER -->
+<section style="padding:2.5rem 5vw;background:var(--surface);border-top:1px solid var(--border);">
+  <div style="max-width:860px;margin:0 auto;">
+    <div style="font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:.8rem;display:flex;align-items:center;gap:.75rem;"><span style="width:20px;height:1px;background:var(--faint);display:inline-block;"></span>Disclaimer</div>
+    <p style="font-size:.76rem;line-height:1.85;color:var(--faint);font-weight:300;">This resource is created for educational purposes. All content is based on published literature and standard clinical references current to 2025–26. It is not a substitute for institutional guidelines, senior clinical advice, or individual patient assessment.</p>
+  </div>
+</section>
+
+<!-- ARTICLE FOOT -->
+<div class="article-foot" style="padding:1.5rem 5vw;text-align:center;">
+  <a href="../core-modules.html" style="font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pacu);text-decoration:none;" target="_self">← Back to Core Modules</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Ode <em>to the OR</em></div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cur = document.getElementById('cur');
+const ring = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function tick(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.acc-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(2.8)';
+    ring.style.transform='translate(-50%,-50%) scale(1.7)';
+    ring.style.opacity='1';
+    ring.style.borderColor='var(--pacu-soft)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.opacity='.4';
+    ring.style.borderColor='var(--pacu)';
+  });
+});
+
+// ─── MODULE NAV ───
+function showMod(idx) {
+  document.querySelectorAll('.module').forEach((m,i) => m.classList.toggle('active', i===idx));
+  document.querySelectorAll('.module-nav button').forEach((b,i) => b.classList.toggle('active', i===idx));
+  const pct = ((idx+1)/9)*100;
+  document.getElementById('progFill').style.width = pct+'%';
+  window.scrollTo({top: document.querySelector('.module-nav').offsetTop - 100, behavior:'smooth'});
+}
+
+// ─── ACCORDION ───
+function toggleAcc(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+// ─── QUIZ ───
+const qs = [
+  {q:"What is the minimum SpO₂ target before PACU discharge?",opts:["88%","92%","95%","100%"],ans:1,exp:"SpO₂ should be greater than 92% or at preop baseline before PACU discharge [citation:1]."},
+  {q:"What is the threshold for Phase I PACU discharge using the Modified Aldrete Score?",opts:["≥7","≥8","≥9","≥10"],ans:2,exp:"A total score of 9 or greater indicates readiness for Phase I PACU discharge [citation:1]."},
+  {q:"Which scoring system adds pain and PONV assessment to physiological parameters?",opts:["Modified Aldrete Score","White Fast-Track Score","PADSS","APGAR"],ans:1,exp:"The White Fast-Track Score (WFTS) incorporates assessment of pain and emetic symptoms in addition to conventional physiological parameters [citation:6]."},
+  {q:"Which of the following is the most common PACU complication?",opts:["Hypotension","Hypoxia","PONV","Agitation"],ans:1,exp:"The most common PACU complications include hypoxia, hypotension, nausea/vomiting, and agitation [citation:1]."},
+  {q:"What is the recommended TOF ratio before extubation according to the ASA 2025 guideline?",opts:["≥0.7","≥0.8","≥0.9","≥1.0"],ans:2,exp:"The ASA recommends a train-of-four (TOF) ratio ≥0.9 before extubating [citation:5]."},
+  {q:"Which reversal agent reduces the incidence of postoperative residual paralysis compared to neostigmine?",opts:["Atropine","Sugammadex","Glycopyrrolate","Edrophonium"],ans:1,exp:"Sugammadex administration reduced the incidence of postoperative residual paralysis when compared to neostigmine administration [citation:13]."},
+  {q:"Which monitoring modality is superior for detecting residual neuromuscular blockade?",opts:["Qualitative peripheral nerve stimulator","Quantitative neuromuscular monitoring","Clinical assessment","Train-of-four visual assessment"],ans:1,exp:"Quantitative (objective) neuromuscular monitoring is superior to qualitative (subjective) neuromuscular monitoring [citation:13]."},
+  {q:"What is the recommended prophylaxis for a patient with Apfel score 3–4?",opts:["Single-agent","Two-drug regimen","Three-drug regimen","No prophylaxis"],ans:2,exp:"For patients at moderate or high risk of PONV, a two- or three-drug regimen including 5-HT₃ antagonists, corticosteroids, NK₁ antagonists, and antihistamines is suggested [citation:2]."},
+  {q:"If PONV occurs within 6 hours after surgery despite prophylaxis, what is the principle for rescue therapy?",opts:["Repeat the same drug class","Use a different class than the prophylactic agent","Double the dose of the prophylactic agent","No further treatment"],ans:1,exp:"If PONV occurs within 6 hours after surgery, treat with a different class than the prophylactic agent used."},
+  {q:"Which intervention during emergence reduces postoperative atelectasis after major abdominal surgery?",opts:["Spontaneous ventilation","Pressure support ventilation","Manual assistance only","Apnoeic oxygenation"],ans:1,exp:"A 2026 RCT found that PSV during emergence and extubation reduced the incidence of atelectasis 30 minutes after PACU arrival compared with spontaneous ventilation (24.2% vs 61.5%) [citation:4]."},
+  {q:"What is the effect of HFNC in the PACU after oesophageal cancer surgery?",opts:["Increases atelectasis","Reduces atelectasis and hypoxic events","No effect on oxygenation","Prolongs PACU stay"],ans:1,exp:"HFNC in the PACU reduced post-extubation atelectasis, with lower hypoxic events (12.0% vs 28.0%) and fewer 7-day pulmonary complications (10.0% vs 36.0%) [citation:12]."},
+  {q:"Which agent was non-inferior to dexmedetomidine for preventing POD and EA in elderly patients?",opts:["Propofol","Midazolam","Remimazolam","Ketamine"],ans:2,exp:"Remimazolam was non-inferior to dexmedetomidine in preventing POD and EA in elderly patients undergoing VATS (POD: 20.73% vs 18.75%; EA: 10.98% vs 8.75%) 7."},
+  {q:"Which of the following is a risk factor for postoperative delirium in elderly patients?",opts:["Hypotension","Hypertension","Bradycardia","Hypothermia"],ans:0,exp:"Hypotension and EA were significantly correlated with POD [citation:7]."},
+  {q:"What is the recommended discharge approach according to recent evidence?",opts:["Fixed 60-minute observation","Criteria-based discharge","Discharge when patient requests","Discharge when bed is needed"],ans:1,exp:"MAS and WFTS identified discharge readiness significantly earlier than conventional time-based criteria, supporting a criteria-based approach to PACU discharge [citation:6][citation:14]."},
+  {q:"Which patient population requires extended monitoring due to airway collapse risk after opioids?",opts:["Asthma","OSA","COPD","ILD"],ans:1,exp:"Patients with obstructive sleep apnea require extended monitoring due to airway collapse risk, especially after the administration of opioids [citation:1]."},
+  {q:"What is the recommended first-line treatment for shivering in the PACU?",opts:["Meperidine 12.5–25 mg IV","Naloxone","Dantrolene","Atropine"],ans:0,exp:"Meperidine (pethidine) 12.5–25 mg IV is the most effective pharmacological treatment for post-anaesthetic shivering."},
+  {q:"Which of the following is a component of the PATH handover checklist?",opts:["Pain score","Airway management","PONV score","Discharge destination"],ans:1,exp:"PATH: Patient, Anaesthesia (including airway management), Tubes & lines, Hemodynamics & fluids."},
+  {q:"What is the recommended management for a patient with suspected residual neuromuscular blockade in the PACU?",opts:["Observation only","Additional reversal agent and quantitative TOF monitoring","Immediate re-intubation","Chest X-ray"],ans:1,exp:"If a patient develops shallow rapid breathing, weak head lift, or falling SpO₂, first exclude residual neuromuscular blockade; additional reversal agent may be needed with quantitative monitoring."},
+  {q:"Which of the following is a key recommendation for PONV prophylaxis in children ≥3 years?",opts:["Single perioperative dose of dexamethasone","Ondansetron only","No prophylaxis","Scopolamine patch"],ans:0,exp:"In children aged ≥3 years without contraindications, a single perioperative dose of dexamethasone is recommended to reduce the incidence of nausea and vomiting within 24 h postoperatively (Grade 1A) [citation:2]."},
+  {q:"What is the recommended management for a patient with PONV despite prophylaxis?",opts:["Repeat the same antiemetic","Use a different class of antiemetic","Increase the dose of the same antiemetic","No further treatment"],ans:1,exp:"If PONV occurs within 6 hours after surgery, treat with a different class than the prophylactic agent used."}
+];
+
+let done = 0, corr = 0;
+function buildQuiz() {
+  const c = document.getElementById('quizContainer');
+  qs.forEach((q,qi) => {
+    const d = document.createElement('div');
+    d.className = 'quiz-q';
+    d.innerHTML = `
+      <div class="qt">${qi+1}. ${q.q}</div>
+      <div class="quiz-opts" id="qo${qi}">
+        ${q.opts.map((o,oi)=>`<button onclick="ans(${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-exp" id="qe${qi}"><strong style="color:var(--pacu);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.35rem;">Explanation</strong>${q.exp}</div>
+    `;
+    c.appendChild(d);
+  });
+}
+function ans(qi, oi) {
+  const opts = document.getElementById('qo'+qi);
+  if(opts.dataset.done) return;
+  opts.dataset.done = '1';
+  opts.querySelectorAll('button').forEach(b=>b.disabled=true);
+  opts.querySelectorAll('button')[oi].classList.add(oi===qs[qi].ans?'correct':'wrong');
+  opts.querySelectorAll('button')[qs[qi].ans].classList.add('correct');
+  document.getElementById('qe'+qi).style.display='block';
+  done++;
+  if(oi===qs[qi].ans) corr++;
+  if(done===qs.length) {
+    const sb = document.getElementById('scoreBox');
+    sb.style.display='block';
+    const pct = Math.round((corr/qs.length)*100);
+    const grade = pct>=90 ? 'Excellent — the PACU is yours.' : pct>=70 ? 'Good — review the weaker modules.' : 'Keep going — revisit the modules and try again.';
+    sb.innerHTML = `Score: ${corr} / ${qs.length} &nbsp;&nbsp;·&nbsp;&nbsp; ${pct}%<br><span style="font-family:'Instrument Sans',sans-serif;font-size:.76rem;color:var(--muted);">${grade}</span>`;
+  }
+}
+buildQuiz();
+</script>
+</body>
+</html>
